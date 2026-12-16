@@ -25,6 +25,17 @@ if (strpos($mAcc, ',') !== false) {
 	$mAcc = '#'.ltrim($mAcc, '#');
 }
 $mLink = 'rgb('.$colortextlink.')';
+
+// Breakpoints, in px. CSS variables do not work inside @media, so the sheets print these values,
+// for example: @media (min-width: (print $mBp768)px). Write new rules mobile first, with min-width.
+//   480  small phone / large phone
+//   768  phone / tablet (mobile layout below)
+//   1024 tablet / small laptop
+//   1280 laptop / desktop
+$mBp480 = 480;
+$mBp768 = 768;
+$mBp1024 = 1024;
+$mBp1280 = 1280;
 ?>
 
 /* ============================================================================== */
@@ -64,7 +75,7 @@ $mLink = 'rgb('.$colortextlink.')';
 	--m-ok-bg: #f0fdf4;
 	--m-warn-bg: #fffbeb;
 	--m-err-bg: #fef2f2;
-	--m-danger: #b91c1c;
+	--m-danger: <?php print $textDanger; ?>;
 	--m-radius: 12px;
 	--m-radius-sm: 8px;
 	--m-shadow: 0 1px 2px rgba(15,23,42,.04), 0 6px 20px rgba(15,23,42,.04);
@@ -73,6 +84,93 @@ $mLink = 'rgb('.$colortextlink.')';
 	--colorboxstatsborder: var(--m-border);
 	--colorbacktabactive: var(--m-accent-soft);
 	--colortextlink: var(--m-link);
+
+	/* Semantic colors: the solid color (text, icon, border), -soft for a background, -text for text on that background.
+	   Light values reach at least 4.5:1 on white, -text at least 4.5:1 on -soft.
+	   The solid colors come from theme_vars.inc.php ($textSuccess, $textWarning, $textDanger, $badgeInfo). */
+	--m-primary: var(--m-accent);
+	--m-primary-soft: var(--m-accent-soft);
+	--m-primary-text: var(--m-accent-strong);
+	--m-success: <?php print $textSuccess; ?>;
+	--m-success-soft: var(--m-ok-bg);
+	--m-success-text: #166534;
+	--m-warning: <?php print $textWarning; ?>;
+	--m-warning-soft: var(--m-warn-bg);
+	--m-warning-text: #92400e;
+	/* --m-danger is declared above */
+	--m-danger-soft: var(--m-err-bg);
+	--m-danger-text: #991b1b;
+	--m-info: <?php print $badgeInfo; ?>;
+	--m-info-soft: #f0f9ff;
+	--m-info-text: #075985;
+	--m-neutral: #475569;
+	--m-neutral-soft: var(--m-surface-3);
+	--m-neutral-text: var(--m-ink-2);
+
+	/* Type scale */
+	--m-fs-xs: 12px;
+	--m-fs-sm: 13px;
+	--m-fs-md: 14px;
+	--m-fs-lg: 16px;
+	--m-fs-xl: 20px;
+	--m-fs-2xl: 24px;
+
+	/* Spacing, 4px steps */
+	--m-space-1: 4px;
+	--m-space-2: 8px;
+	--m-space-3: 12px;
+	--m-space-4: 16px;
+	--m-space-5: 20px;
+	--m-space-6: 24px;
+	--m-space-7: 28px;
+	--m-space-8: 32px;
+
+	/* Accessibility: keyboard focus ring and touch target sizes.
+	   The ring uses the darkened accent, so it keeps 3:1 on white whatever accent the admin picks. */
+	--m-focus: var(--m-accent-strong);
+	--m-focus-width: 2px;
+	--m-focus-offset: 2px;
+	--m-tap: 44px;
+	--m-tap-min: 24px;
+
+	/* Badge and status colors, printed from theme_vars.inc.php and used by badges.inc.php.
+	   The primary badge follows the accent set by the admin instead of $badgePrimary. */
+	--m-badge-primary: var(--m-primary);
+	--m-badge-secondary: <?php print $badgeSecondary; ?>;
+	--m-badge-info: <?php print $badgeInfo; ?>;
+	--m-badge-success: <?php print $badgeSuccess; ?>;
+	--m-badge-warning: <?php print $badgeWarning; ?>;
+	--m-badge-danger: <?php print $badgeDanger; ?>;
+	--m-badge-dark: <?php print $badgeDark; ?>;
+	--m-badge-light: <?php print $badgeLight; ?>;
+<?php
+foreach (array('0', '1', '1b', '2', '3', '4', '4b', '5', '6', '7', '8', '9', '10', '11') as $mStatus) {
+	if (!empty(${'badgeStatus'.$mStatus})) {
+		print "\t--m-status-".$mStatus.": ".${'badgeStatus'.$mStatus}.";\n";
+	}
+}
+?>
+
+	/* Public aliases, for modules and custom CSS (Setup > Display > CSS Style). Keep these names stable. */
+	--color-primary: var(--m-primary);
+	--color-primary-soft: var(--m-primary-soft);
+	--color-success: var(--m-success);
+	--color-success-soft: var(--m-success-soft);
+	--color-warning: var(--m-warning);
+	--color-warning-soft: var(--m-warning-soft);
+	--color-danger: var(--m-danger);
+	--color-danger-soft: var(--m-danger-soft);
+	--color-info: var(--m-info);
+	--color-info-soft: var(--m-info-soft);
+	--color-text: var(--m-ink);
+	--color-text-muted: var(--m-muted);
+	--color-link: var(--colortextlink);
+	--color-surface: var(--m-surface);
+	--color-surface-alt: var(--m-surface-2);
+	--color-border: var(--m-border);
+	--color-focus: var(--m-focus);
+	--radius: var(--m-radius);
+	--radius-sm: var(--m-radius-sm);
 }
 
 <?php
@@ -94,6 +192,16 @@ if (getDolGlobalString('THEME_DARKMODEENABLED')) {
 		--m-warn-bg: #3a2c0d;
 		--m-err-bg: #3b1616;
 		--m-danger: #f87171;
+		/* Semantic colors on dark surfaces (the -soft ones follow --m-ok-bg, --m-warn-bg, --m-err-bg above) */
+		--m-success: #4ade80;
+		--m-success-text: #86efac;
+		--m-warning: #fbbf24;
+		--m-warning-text: #fcd34d;
+		--m-danger-text: #fca5a5;
+		--m-info: #38bdf8;
+		--m-info-soft: #0c2a3d;
+		--m-info-text: #7dd3fc;
+		--m-neutral: #94a3b8;
 		--m-accent-strong: color-mix(in srgb, var(--m-accent) 55%, white);
 		--m-accent-soft: color-mix(in srgb, var(--m-accent) 24%, var(--m-surface));
 		--m-shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
