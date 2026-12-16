@@ -73,22 +73,24 @@ $toolTipFontColor = '#333';
 $butactionbg = '79,70,229'; // accent as r,g,b (admin: Setup > Display > Theme)
 $textbutaction = '255,255,255';
 
+// Text and badge colors. They follow the semantic palette of modern.inc.css.php (--m-success, --m-warning, --m-danger, --m-info),
+// which prints these values as CSS variables. Each one reaches at least 4.5:1 on white, and with white text on it.
 // text color
-$textSuccess   = '#28a745';
+$textSuccess   = '#15803d';
 $colorblind_deuteranopes_textSuccess = '#37de5d';
-$textWarning   = '#a37c0d'; // See $badgeWarning
-$textDanger    = '#8c4446'; // See $badgeDanger
+$textWarning   = '#b45309'; // See $badgeWarning
+$textDanger    = '#b91c1c'; // See $badgeDanger
 $colorblind_deuteranopes_textWarning = $textWarning; // currently not tested with a color blind people so use default color
 
 // Badges colors
-$badgePrimary   = '#007bff';
-$badgeSecondary = '#999999';
-$badgeInfo      = '#17a2b8';
-$badgeSuccess   = '#28a745';
-$badgeWarning   = '#a37c0d'; // See $textWarning
-$badgeDanger    = '#993013'; // See $textDanger
-$badgeDark      = '#343a40';
-$badgeLight     = '#f8f9fa';
+$badgePrimary   = '#4f46e5'; // default accent; the badge itself follows the accent set by the admin (--m-primary)
+$badgeSecondary = '#64748b';
+$badgeInfo      = '#0369a1';
+$badgeSuccess   = '#15803d';
+$badgeWarning   = '#b45309'; // See $textWarning
+$badgeDanger    = '#b91c1c'; // See $textDanger
+$badgeDark      = '#334155';
+$badgeLight     = '#f1f5f9';
 
 // badge color adjustment for color blind
 $colorblind_deuteranopes_badgeSuccess   = '#37de5d'; //! text color black
@@ -100,20 +102,20 @@ $colorblind_deuteranopes_badgeDanger    = $badgeDanger; // currently not tested 
 *  So this badges status uses default value according to theme eldy status img
 *  TODO: use color definition vars above for define badges color status X -> example $badgeStatusValidate, $badgeStatusClosed, $badgeStatusActive ....
 */
-$badgeStatus0 = '#cbd3d3'; // draft
-$badgeStatus1 = '#bc9526'; // validated
-$badgeStatus1b = '#bc9526'; // validated
-$badgeStatus2 = '#e6f0f0'; // approved
-$badgeStatus3 = '#bca52b';
-$badgeStatus4 = '#25a580'; // Color ok
-$badgeStatus4b = '#25a580'; // Color ok
-$badgeStatus5 = '#cad2d2';
-$badgeStatus6 = '#cad2d2';
-$badgeStatus7 = '#277d1e';
-$badgeStatus8 = '#993013';
-$badgeStatus9 = '#e7f0f0';
-$badgeStatus10 = '#993013';
-$badgeStatus11 = '#15a540';
+$badgeStatus0 = '#cbd5e1'; // draft (border only)
+$badgeStatus1 = '#b45309'; // validated, in progress (warning)
+$badgeStatus1b = '#b45309'; // validated (border only)
+$badgeStatus2 = '#e2e8f0'; // approved
+$badgeStatus3 = '#b45309'; // (border only)
+$badgeStatus4 = '#15803d'; // Color ok (success)
+$badgeStatus4b = '#15803d'; // Color ok (border only)
+$badgeStatus5 = '#cbd5e1'; // canceled (border only)
+$badgeStatus6 = '#cbd5e1'; // closed
+$badgeStatus7 = '#15803d'; // (border only)
+$badgeStatus8 = '#b91c1c'; // refused, error (danger)
+$badgeStatus9 = '#e2e8f0';
+$badgeStatus10 = '#b91c1c'; // (border only)
+$badgeStatus11 = '#15803d'; // success
 
 // status color adjustment for color blind
 $colorblind_deuteranopes_badgeStatus4 = $colorblind_deuteranopes_badgeStatus7 = $colorblind_deuteranopes_badgeSuccess; //! text color black

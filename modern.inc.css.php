@@ -75,7 +75,7 @@ $mBp1280 = 1280;
 	--m-ok-bg: #f0fdf4;
 	--m-warn-bg: #fffbeb;
 	--m-err-bg: #fef2f2;
-	--m-danger: #b91c1c;
+	--m-danger: <?php print $textDanger; ?>;
 	--m-radius: 12px;
 	--m-radius-sm: 8px;
 	--m-shadow: 0 1px 2px rgba(15,23,42,.04), 0 6px 20px rgba(15,23,42,.04);
@@ -86,20 +86,21 @@ $mBp1280 = 1280;
 	--colortextlink: var(--m-link);
 
 	/* Semantic colors: the solid color (text, icon, border), -soft for a background, -text for text on that background.
-	   Light values reach at least 4.5:1 on white, -text at least 4.5:1 on -soft. */
+	   Light values reach at least 4.5:1 on white, -text at least 4.5:1 on -soft.
+	   The solid colors come from theme_vars.inc.php ($textSuccess, $textWarning, $textDanger, $badgeInfo). */
 	--m-primary: var(--m-accent);
 	--m-primary-soft: var(--m-accent-soft);
 	--m-primary-text: var(--m-accent-strong);
-	--m-success: #15803d;
+	--m-success: <?php print $textSuccess; ?>;
 	--m-success-soft: var(--m-ok-bg);
 	--m-success-text: #166534;
-	--m-warning: #b45309;
+	--m-warning: <?php print $textWarning; ?>;
 	--m-warning-soft: var(--m-warn-bg);
 	--m-warning-text: #92400e;
 	/* --m-danger is declared above */
 	--m-danger-soft: var(--m-err-bg);
 	--m-danger-text: #991b1b;
-	--m-info: #0369a1;
+	--m-info: <?php print $badgeInfo; ?>;
 	--m-info-soft: #f0f9ff;
 	--m-info-text: #075985;
 	--m-neutral: #475569;
@@ -131,6 +132,24 @@ $mBp1280 = 1280;
 	--m-focus-offset: 2px;
 	--m-tap: 44px;
 	--m-tap-min: 24px;
+
+	/* Badge and status colors, printed from theme_vars.inc.php and used by badges.inc.php.
+	   The primary badge follows the accent set by the admin instead of $badgePrimary. */
+	--m-badge-primary: var(--m-primary);
+	--m-badge-secondary: <?php print $badgeSecondary; ?>;
+	--m-badge-info: <?php print $badgeInfo; ?>;
+	--m-badge-success: <?php print $badgeSuccess; ?>;
+	--m-badge-warning: <?php print $badgeWarning; ?>;
+	--m-badge-danger: <?php print $badgeDanger; ?>;
+	--m-badge-dark: <?php print $badgeDark; ?>;
+	--m-badge-light: <?php print $badgeLight; ?>;
+<?php
+foreach (array('0', '1', '1b', '2', '3', '4', '4b', '5', '6', '7', '8', '9', '10', '11') as $mStatus) {
+	if (!empty(${'badgeStatus'.$mStatus})) {
+		print "\t--m-status-".$mStatus.": ".${'badgeStatus'.$mStatus}.";\n";
+	}
+}
+?>
 
 	/* Public aliases, for modules and custom CSS (Setup > Display > CSS Style). Keep these names stable. */
 	--color-primary: var(--m-primary);

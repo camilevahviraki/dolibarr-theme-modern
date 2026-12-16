@@ -94,7 +94,7 @@ a.badge:focus, a.badge:hover {
 }
 
 .liste_titre .badge:not(.nochangebackground) {
-	background-color: <?php print $badgeSecondary; ?>;
+	background-color: var(--m-badge-secondary);
 	color: #fff;
 }
 
@@ -116,71 +116,71 @@ span.badgeliketopmenu {
 /* PRIMARY */
 .badge-primary{
 	color: #fff !important;
-	background-color: <?php print $badgePrimary; ?>;
+	background-color: var(--m-badge-primary);
 }
 a.badge-primary.focus, a.badge-primary:focus {
 	outline: 0;
-	box-shadow: 0 0 0 0.2rem <?php print colorHexToRgb($badgePrimary, 0.5); ?>;
+	box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--m-badge-primary) 50%, transparent);
 }
 a.badge-primary:focus, a.badge-primary:hover {
 	color: #fff !important;
-	background-color: <?php print colorDarker($badgePrimary, 10); ?>;
+	background-color: color-mix(in srgb, var(--m-badge-primary) 90%, black);
 }
 
 /* SECONDARY */
 .badge-secondary, .tabs .badge {
 	color: #fff !important;
-	background-color: <?php print $badgeSecondary; ?>;
+	background-color: var(--m-badge-secondary);
 }
 a.badge-secondary.focus, a.badge-secondary:focus {
 	outline: 0;
-	box-shadow: 0 0 0 0.2rem <?php print colorHexToRgb($badgeSecondary, 0.5); ?>;
+	box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--m-badge-secondary) 50%, transparent);
 }
 a.badge-secondary:focus, a.badge-secondary:hover {
 	color: #fff !important;
-	background-color: <?php print colorDarker($badgeSecondary, 10); ?>;
+	background-color: color-mix(in srgb, var(--m-badge-secondary) 90%, black);
 }
 
 /* SUCCESS */
 .badge-success {
 	color: #fff !important;
-	background-color: <?php print $badgeSuccess; ?>;
+	background-color: var(--m-badge-success);
 }
 a.badge-success.focus, a.badge-success:focus {
 	outline: 0;
-	box-shadow: 0 0 0 0.2rem <?php print colorHexToRgb($badgeSuccess, 0.5); ?>;
+	box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--m-badge-success) 50%, transparent);
 }
 a.badge-success:focus, a.badge-success:hover {
 	color: #fff !important;
-	background-color: <?php print colorDarker($badgeSuccess, 10); ?>;
+	background-color: color-mix(in srgb, var(--m-badge-success) 90%, black);
 }
 
 /* DANGER */
 .badge-danger {
 	color: #fff !important;
-	background-color:  <?php print $badgeDanger; ?>;
+	background-color: var(--m-badge-danger);
 }
 a.badge-danger.focus, a.badge-danger:focus {
 	outline: 0;
-	box-shadow: 0 0 0 0.2rem <?php print colorHexToRgb($badgeDanger, 0.5); ?>;
+	box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--m-badge-danger) 50%, transparent);
 }
 a.badge-danger:focus, a.badge-danger:hover {
 	color: #fff !important;
-	background-color: <?php print colorDarker($badgeDanger, 10); ?>;
+	background-color: color-mix(in srgb, var(--m-badge-danger) 90%, black);
 }
 
 /* WARNING */
 .badge-warning {
 	color: #fff !important;
-	background-color: <?php print $badgeWarning; ?>;
+	background-color: var(--m-badge-warning);
 }
 a.badge-warning.focus, a.badge-warning:focus {
 	outline: 0;
-	box-shadow: 0 0 0 0.2rem <?php print colorHexToRgb($badgeWarning, 0.5); ?>;
+	box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--m-badge-warning) 50%, transparent);
 }
 a.badge-warning:focus, a.badge-warning:hover {
 	color: #212529 !important;
-	background-color: <?php print colorDarker($badgeWarning, 10); ?>;
+	background-color: color-mix(in srgb, var(--m-badge-warning) 90%, black);
 }
 
 /* WARNING colorblind */
@@ -197,43 +197,43 @@ body[class*="colorblind-"] a.badge-warning:focus, a.badge-warning:hover {
 /* INFO */
 .badge-info {
 	color: #fff !important;
-	background-color: <?php print $badgeInfo; ?>;
+	background-color: var(--m-badge-info);
 }
 a.badge-info.focus, a.badge-info:focus {
 	outline: 0;
-	box-shadow: 0 0 0 0.2rem <?php print colorHexToRgb($badgeInfo, 0.5); ?>;
+	box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--m-badge-info) 50%, transparent);
 }
 a.badge-info:focus, a.badge-info:hover {
 	color: #fff !important;
-	background-color: <?php print colorDarker($badgeInfo, 10); ?>;
+	background-color: color-mix(in srgb, var(--m-badge-info) 90%, black);
 }
 
 /* LIGHT */
 .badge-light {
 	color: #212529 !important;
-	background-color: <?php print $badgeLight; ?>;
+	background-color: var(--m-badge-light);
 }
 a.badge-light.focus, a.badge-light:focus {
 	outline: 0;
-	box-shadow: 0 0 0 0.2rem <?php print colorHexToRgb($badgeLight, 0.5); ?>;
+	box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--m-badge-light) 50%, transparent);
 }
 a.badge-light:focus, a.badge-light:hover {
 	color: #212529 !important;
-	background-color: <?php print colorDarker($badgeLight, 10); ?>;
+	background-color: color-mix(in srgb, var(--m-badge-light) 90%, black);
 }
 
 /* DARK */
 .badge-dark {
 	color: #fff !important;
-	background-color: <?php print $badgeDark; ?>;
+	background-color: var(--m-badge-dark);
 }
 a.badge-dark.focus, a.badge-dark:focus {
 	outline: 0;
-	box-shadow: 0 0 0 0.2rem <?php print colorHexToRgb($badgeDark, 0.5); ?>;
+	box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--m-badge-dark) 50%, transparent);
 }
 a.badge-dark:focus, a.badge-dark:hover {
 	color: #fff !important;
-	background-color: <?php print colorDarker($badgeDark, 10); ?>;
+	background-color: color-mix(in srgb, var(--m-badge-dark) 90%, black);
 }
 
 
@@ -278,11 +278,13 @@ function _createStatusBadgeCss($statusName, $statusVarNamePrefix = '', $commentL
 	if (!empty(${$statusVarNamePrefix.'badgeStatus'.$statusName})) {
 		print "\n/* ".strtoupper($commentLabel)." - ".$statusName." */\n";
 
-		$thisBadgeBackgroundColor = $thisBadgeBorderColor = ${$statusVarNamePrefix.'badgeStatus'.$statusName};
-
+		$varname = $statusVarNamePrefix.'badgeStatus'.$statusName;
+		// Default statuses use the CSS variable printed by modern.inc.css.php (--m-status-X), so they can be
+		// changed in one place and follow dark mode. The color blind set keeps its own hex values.
+		$thisStatusColor = ($statusVarNamePrefix === '') ? 'var(--m-status-'.$statusName.')' : ${$varname};
+		$thisBadgeBackgroundColor = $thisBadgeBorderColor = $thisStatusColor;
 
 		$TBadgeBorderOnly = array('0', '1b', '3', '4b', '5', '7', '10');
-		$varname = $statusVarNamePrefix.'badgeStatus'.$statusName;
 		$thisBadgeTextColor = colorIsLight(${$varname}) ? '#212529' : '#ffffff';
 
 		if (!empty(${$statusVarNamePrefix.'badgeStatus_textColor'.$statusName})) {
@@ -290,22 +292,21 @@ function _createStatusBadgeCss($statusName, $statusVarNamePrefix = '', $commentL
 			$thisBadgeTextColor = ${$varname};
 		}
 
+		// Border only badges: page background, text in the semantic color of the status
 		if (in_array((string) $statusName, $TBadgeBorderOnly)) {
-			$thisBadgeTextColor = '#9c850b';
-			$thisBadgeBackgroundColor = "#fff";
+			$thisBadgeTextColor = 'var(--m-warning)';
+			$thisBadgeBackgroundColor = 'var(--m-surface)';
 		}
 
-		if (in_array((string) $statusName, array('4b'))) {
-			$thisBadgeTextColor = '#25a580';
+		if (in_array((string) $statusName, array('4b', '7'))) {
+			$thisBadgeTextColor = 'var(--m-success)';
 		}
-		if (in_array((string) $statusName, array('7'))) {
-			$thisBadgeTextColor = '#277d1e';
+		if (in_array((string) $statusName, array('0', '5', '10'))) {
+			$thisBadgeTextColor = 'var(--m-muted)';
 		}
-		if (in_array((string) $statusName, array('0', '5', '9', '10'))) {
-			$thisBadgeTextColor = '#999999';
-		}
-		if (in_array((string) $statusName, array('6'))) {
-			$thisBadgeTextColor = '#777777';
+		// Light grey background in both modes, so a fixed dark text (a variable would turn light in dark mode)
+		if (in_array((string) $statusName, array('6', '9'))) {
+			$thisBadgeTextColor = '#334155';
 		}
 
 		// badge-statusX
@@ -319,23 +320,22 @@ function _createStatusBadgeCss($statusName, $statusVarNamePrefix = '', $commentL
 		}
 		print "}\n";
 
+		// font-statusX: the status color as text (border only badges used to print their white background here)
 		print $cssPrefix.".font-status".$statusName." {\n";
-		if ($thisBadgeBackgroundColor != '') {
-			print "        color: ".$thisBadgeBackgroundColor." !important;\n";
-		}
+		print "        color: ".$thisStatusColor." !important;\n";
 		print "}\n";
 
 		// badge-statusX:focus
 
 		print $cssPrefix.".badge-status".$statusName.".focus, ".$cssPrefix.".badge-status".$statusName.":focus {\n";
 		print "    outline: 0;\n";
-		print "    box-shadow: 0 0 0 0.2rem ".colorHexToRgb($thisBadgeBackgroundColor, 0.5)." !important;\n";
+		print "    box-shadow: 0 0 0 0.2rem color-mix(in srgb, ".$thisStatusColor." 50%, transparent) !important;\n";
 		print "}\n";
 
 		print $cssPrefix.".badge-status".$statusName.":focus, ".$cssPrefix.".badge-status".$statusName.":hover {\n";
 		print "    color: ".$thisBadgeTextColor." !important;\n";
 		if (in_array((string) $statusName, $TBadgeBorderOnly)) {
-			print "        border-color: ".colorDarker($thisBadgeBorderColor, 10)." !important;\n";
+			print "        border-color: color-mix(in srgb, ".$thisBadgeBorderColor." 90%, black) !important;\n";
 		}
 		print "}\n";
 	}
